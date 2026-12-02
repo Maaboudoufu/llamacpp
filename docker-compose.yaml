@@ -7,7 +7,7 @@ services:
       CUDA_VISIBLE_DEVICES: GPU-55c7e346-54d4-2d8f-15ac-e6c80f414825,GPU-029fcd7f-a805-02c6-0a12-c8d477d195b7  # 3080, PRO 4000
       MTMD_BACKEND_DEVICE: CUDA1  # vision on the PRO 4000
     volumes:
-      - /home/ubuntu/models:/models:ro
+      - ~/models:/models:ro
       - ./llama-models.ini:/models.ini:ro
     ports: ["${LLAMA_BIND:-127.0.0.1}:8081:8080"]
     command: --models-preset /models.ini --models-max 1 --metrics
