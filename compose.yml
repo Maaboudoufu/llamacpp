@@ -1,17 +1,14 @@
-# llama.cpp router on both GPUs. Models and their flags live in llama-models.ini; one loaded at a time.
-# Port 8081 is localhost-only by default; set LLAMA_BIND=10.0.20.4 in .env to serve Open WebUI on another VM.
+# Set LLAMA_BIND=10.0.20.4 in .env to serve other VMs.
 services:
   llama:
     image: ghcr.io/ggml-org/llama.cpp@sha256:fc5fa507a4bd771207be58c35b870ddb242f984182058ea587ea8b831c447cc5  # b12723
     gpus: all
     environment:
-      # Pinned by UUID so slot swaps cannot reorder: CUDA0 = 3080 10G, CUDA1 = RTX PRO 4000 24G.
-      # tensor-split in llama-models.ini assumes this order.
-      CUDA_VISIBLE_DEVICES: GPU-55c7e346-54d4-2d8f-15ac-e6c80f414825,GPU-029fcd7f-a805-02c6-0a12-c8d477d195b7
-      MTMD_BACKEND_DEVICE: CUDA1  # vision encoder OOMs on the 3080
+      CUDA_VISIBLE_DEVICES: GPU-55c7e346-54d4-2d8f-15ac-e6c80f414825,GPU-029fcd7f-a805-02c6-0a12-c8d477d195b7  # 3080, PRO 4000
+      MTMD_BACKEND_DEVICE: CUDA1  # vision on the PRO 4000
     volumes:
       - /home/ubuntu/models:/models:ro
-      - ./llama-models.ini:/config/models.ini:ro
+      - ./llama-models.ini:/models.ini:ro
     ports: ["${LLAMA_BIND:-127.0.0.1}:8081:8080"]
-    command: --models-preset /config/models.ini --models-max 1 --metrics
+    command: --models-preset /models.ini --models-max 1 --metrics
     restart: unless-stopped
