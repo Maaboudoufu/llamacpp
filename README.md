@@ -1,6 +1,6 @@
 # llama.cpp inference backend
 
-local llama.cpp server in docker serving qwen 3.8 and inkling models
+local llama.cpp server in docker serving qwen 3.8, qwen4 and inkling models
 
 ## setup:
 
@@ -25,3 +25,4 @@ local llama.cpp server in docker serving qwen 3.8 and inkling models
 - qwen 3.8 27b unc q4_k_s (default): 256k ctx; 1 to 2.5 split; ubatch 256; 84 to 91 tok/s
 - qwen 3.8 27b unc aggressive q5_k_p: 192k ctx (256k ooms the 3080); 1 to 2.3 split; ~15% slower
 - inkling 2 mini unc q4_k: 256k ctx; 1 to 8 split; ubatch 64; ~13% faster; ~80 tok/s; ~280 tok/s prompt
+- qwen4 35b-a3b unc q4_k_m (openuncensored abliteration, ~1% refusals): 256k ctx; 1 to 3 split; n-gram table on cpu; mtp sidecar q8_0, 2 draft tokens; ~138 tok/s, 66% draft acceptance

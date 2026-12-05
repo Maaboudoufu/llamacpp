@@ -1,7 +1,7 @@
 # Set LLAMA_BIND=10.0.20.4 in .env to serve other VMs.
 services:
   llama:
-    image: ghcr.io/ggml-org/llama.cpp@sha256:fc5fa507a4bd771207be58c35b870ddb242f984182058ea587ea8b831c447cc5  # b12723
+    image: ghcr.io/ggml-org/llama.cpp@sha256:b10f7332e5b5ca9c47650349ced85f4d3d1d9ad4a863fe90ce568444f796f7d0  # server-cuda13-b12973 (Qwen4 support)
     gpus: all
     environment:
       CUDA_VISIBLE_DEVICES: GPU-55c7e346-54d4-2d8f-15ac-e6c80f414825,GPU-029fcd7f-a805-02c6-0a12-c8d477d195b7  # 3080, PRO 4000
